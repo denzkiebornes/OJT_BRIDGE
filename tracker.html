@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJT Requirements Tracker | OJT &amp; Career Bridge</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<!-- This standalone page uses shared styling but has no PHP or database dependency. -->
+<header class="site-header">
+    <a class="brand" href="index.php">OJT &amp; Career Bridge</a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.php">Home</a><a href="student-directory.php">OJT Slots</a></nav>
+</header>
+<aside class="demo-notice" role="note"><strong>Fictional demo data:</strong> Any sample names, profiles, organizations, or contact details on this site are invented examples. Do not submit real personal information unless this system is approved for that use.</aside>
+<main>
+    <section class="section">
+        <p class="eyebrow">Student checklist</p>
+        <h1 class="section-heading">OJT Requirements Tracker</h1>
+        <p class="section-intro">Mark each document when it is ready. Progress updates in this browser session.</p>
+
+        <!-- JavaScript updates this progress bar from the four checklist boxes. -->
+        <div class="progress-track" role="progressbar" aria-label="Requirements completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill">0%</div>
+        </div>
+        <p id="progress-label" aria-live="polite">0 of 4 documents complete</p>
+
+        <ul class="checklist">
+            <li><label><input class="requirement" type="checkbox"> Updated resume or curriculum vitae</label></li>
+            <li><label><input class="requirement" type="checkbox"> Endorsement letter from the college</label></li>
+            <li><label><input class="requirement" type="checkbox"> Signed training agreement</label></li>
+            <li><label><input class="requirement" type="checkbox"> Medical and clearance documents</label></li>
+        </ul>
+    </section>
+</main>
+<footer class="site-footer"><p><strong>OJT &amp; Career Bridge</strong> | OJT Requirements Tracker</p></footer>
+<script>
+// Recalculate the completion count and percentage after each checkbox change.
+function updateProgress() {
+    var checkboxes = document.querySelectorAll('.requirement');
+    var completed = document.querySelectorAll('.requirement:checked').length;
+    var percentage = Math.round((completed / checkboxes.length) * 100);
+    var progressFill = document.getElementById('progress-fill');
+    var progressTrack = document.querySelector('.progress-track');
+
+    progressFill.style.width = percentage + '%';
+    progressFill.textContent = percentage + '%';
+    progressTrack.setAttribute('aria-valuenow', percentage);
+    document.getElementById('progress-label').textContent = completed + ' of ' + checkboxes.length + ' documents complete';
+}
+
+document.querySelectorAll('.requirement').forEach(function (checkbox) {
+    checkbox.addEventListener('change', updateProgress);
+});
+</script>
+</body>
+</html>
